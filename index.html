@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CM Panel | Alpha 2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">CM PANEL Alpha</div>
+    
+    <div class="menu-label">Producción</div>
+    <button class="menu-btn active" onclick="openCard('copy', this)">Copys Estratégicos</button>
+    <button class="menu-btn" onclick="openCard('hashtags', this)">Hashtags Tendencias</button>
+    <button class="menu-btn" onclick="openCard('scripts', this)">Guiones Reels/TikTok</button>
+
+    <div class="menu-label">Diseño & Recursos</div>
+    <button class="menu-btn" onclick="openCard('imagenes', this)">Banco de Imágenes (En desarrollo)</button>
+    <button class="menu-btn" onclick="openCard('paletas', this)">AI Paletas (En desarrollo)</button>
+    
+    <div class="menu-label">Gestión</div>
+    <button class="menu-btn" onclick="openCard('planning', this)">Planificador Semanal (En desarrollo)</button>
+    <button class="menu-btn" onclick="openCard('metrics', this)">Calculadora ROI/Eng</button>
+    
+    <div class="menu-label">Accesos Directos</div>
+    <div class="shortcuts">
+        <a href="https://business.facebook.com/" target="_blank" class="short-link">Meta Business</a>
+        <a href="https://ads.tiktok.com/" target="_blank" class="short-link">TikTok Ads</a>
+        <a href="https://ads.google.com/" target="_blank" class="short-link">Google Ads</a>
+        <a href="https://www.canva.com/" target="_blank" class="short-link">Canva</a>
+    </div>
+
+
+</div>
+
+<div class="main">
+    
+    <div class="card active" id="copy">
+    <h2>Escritura Estratégica Inteligente</h2>
+
+    <div class="input-group">
+        <label>Producto / Servicio</label>
+        <input id="copyTema" placeholder="Ej: Curso de marketing para emprendedores">
+    </div>
+
+    <div class="input-group">
+        <label>Objetivo</label>
+        <select id="copyGoal">
+            <option value="ventas">Generar Ventas</option>
+            <option value="autoridad">Construir Autoridad</option>
+            <option value="engagement">Aumentar Interacción</option>
+            <option value="leads">Captar Leads</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+    <label>Tipo de Cliente (Avatar)</label>
+    <select id="copyAvatar">
+        <option value="emprendedor">Emprendedor</option>
+        <option value="profesional">Profesional</option>
+        <option value="empresa">Empresa</option>
+        <option value="creador">Creador de Contenido</option>
+    </select>
+</div>
+
+    <div class="input-group">
+        <label>Tono</label>
+        <select id="copyTone">
+            <option value="profesional">Profesional</option>
+            <option value="cercano">Cercano</option>
+            <option value="disruptivo">Disruptivo</option>
+            <option value="premium">Premium</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Red Social</label>
+        <select id="copyPlatform">
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="linkedin">LinkedIn</option>
+        </select>
+    </div>
+
+    <div class="copy-header">
+    <div>
+        <div class="copy-title">Motor Estratégico IA</div>
+        <div class="copy-subtitle">
+            Generación avanzada con análisis persuasivo en tiempo real
+        </div>
+    </div>
+
+    <button class="generate-btn" onclick="generateStrategicCopy()">
+ Generar Copy Estratégico
+</button>
+</div>
+
+
+    <div id="copyMetrics" style="display:none;margin-top:20px">
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <div class="metric-title">Fuerza Persuasiva</div>
+            <div class="metric-bar">
+                <div id="persuasionBar" class="metric-fill"></div>
+            </div>
+            <div id="persuasionScore" class="metric-score"></div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-title">Impacto Emocional</div>
+            <div class="metric-bar">
+                <div id="emotionBar" class="metric-fill emotion"></div>
+            </div>
+            <div id="emotionScore" class="metric-score"></div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-title">Tensión Narrativa</div>
+            <div class="metric-bar">
+                <div id="tensionBar" class="metric-fill tension"></div>
+            </div>
+            <div id="tensionScore" class="metric-score"></div>
+        </div>
+
+    </div>
+
+    <div class="variant-wrapper">
+        <div class="variant-box">
+            <h3>Variante A</h3>
+            <div id="variantA" class="result-box"></div>
+        </div>
+
+        <div class="variant-box">
+            <h3>Variante B</h3>
+            <div id="variantB" class="result-box"></div>
+        </div>
+    </div>
+
+</div>
+
+    <div id="copyResult" class="result-box" style="margin-top:15px"></div>
+
+    <button class="action" onclick="copyStrategicText()" 
+        style="margin-top:10px;display:none"
+        id="copyTextBtn">
+        📋 Copiar Texto
+    </button>
+</div>
+
+    <div class="card" id="imagenes">
+        <h2>Banco de Imágenes HD</h2>
+        <div class="chat-input-row" style="padding:0">
+            <input id="imgQuery" placeholder="Buscar concepto visual (en inglés)...">
+            <button class="action" onclick="searchImages()">Buscar</button>
+        </div>
+        <div class="shortcuts">
+            <button class="short-link" onclick="window.open('https://www.pexels.com')">Pexels</button>
+            <button class="short-link" onclick="window.open('https://pixabay.com')">Pixabay</button>
+            <button class="short-link" onclick="window.open('https://unsplash.com')">Unsplash</button>
+        </div>
+        <div id="imgResult" class="img-grid"></div>
+    </div>
+
+<div class="card" id="scripts">
+    <h2>Generador de Guiones Técnicos (AI Audio/Visual)</h2>
+    
+    <div class="row">
+        <div class="input-group">
+            <label>Nicho / Producto</label>
+            <input id="scriptNicho" placeholder="Ej: Plantas nativas, marketing digital, cocina fácil">
+        </div>
+        
+        <div class="input-group">
+            <label>Objetivo del Video</label>
+            <select id="scriptObjetivo">
+                <option value="viral">Buscar Viralidad (Entretenimiento/Curiosidad)</option>
+                <option value="autoridad">Construir Autoridad (Educativo/Tip)</option>
+                <option value="ventas">Generar Ventas (Conversión)</option>
+                <option value="engagement">Aumentar Interacción (Pregunta/Debate)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Duración Estimada</label>
+        <select id="scriptDuracion">
+            <option value="15">Short / Dinámico (~15 segundos)</option>
+            <option value="30">Estándar / Educativo (~30 segundos)</option>
+            <option value="60">Largo / Storytelling (~60 segundos)</option>
+        </select>
+    </div>
+
+    <button class="action" onclick="generateScript()">⚡ Crear Guión por Segundos</button>
+    
+    <!-- Contenedor con tipografía monoespaciada para lectura técnica clara -->
+    <div id="scriptResult" class="result-box" style="margin-top:20px; font-family:'JetBrains Mono', monospace; font-size:13px;"></div>
+</div>
+
+    <div class="card" id="metrics">
+        <h2>Calculadora de Engagement Rate</h2>
+        <div class="row">
+            <div class="input-group">
+                <label>Interacciones (Likes+Coment)</label>
+                <input type="number" id="metInter">
+            </div>
+            <div class="input-group">
+                <label>Alcance Total (Reach)</label>
+                <input type="number" id="metAlcance">
+            </div>
+        </div>
+        <button class="action" onclick="calcEngagement()">Calcular Éxito</button>
+        <div id="metResult" class="result-box"></div>
+    </div>
+
+    <div class="card" id="planning">
+        <h2>Estrategia Semanal Sugerida</h2>
+        <div class="input-group">
+            <label>Frecuencia</label>
+            <select id="planFreq">
+                <option value="3">3 veces por semana (Calidad)</option>
+                <option value="5">5 veces por semana (Crecimiento)</option>
+            </select>
+        </div>
+        <button class="action" onclick="generatePlan()">Generar Calendario</button>
+        <div id="planResult" class="result-box"></div>
+        <div id="googleTrendsContainer" style="margin-top:20px;"></div>
+        <button class="action" onclick="copyHashtags()" style="margin-top:10px">
+    </div>
+
+    <div class="card" id="hashtags">
+    <h2>Estrategia de Hashtags</h2>
+
+    <p style="font-size:12px;color:#8a8f9d;margin-bottom:10px">
+        🔴 Alta = Muy competitivo | 🟡 Media = Balance | 🟢 Baja = Mayor posibilidad de posicionar
+    </p>
+
+    <input 
+        id="hashTema" 
+        placeholder="Tema principal (sin espacios)"
+        oninput="sanitizeHashtagInput(this)"
+    >
+
+    <input 
+    id="hashTemaCompare" 
+    placeholder="Comparar con otro tema (opcional)"
+    oninput="sanitizeHashtagInput(this)"
+    style="margin-top:8px"
+/>
+
+    <div class="input-group">
+        <label>Red Social</label>
+        <select id="hashPlatform">
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="facebook">Facebook</option>
+        </select>
+    </div>
+
+    <button class="action" onclick="generateHashtags()">Analizar Hashtags</button>
+
+    <!--  ACÁ VA EL BOTÓN -->
+    <button class="action" onclick="toggleCompact()" 
+        style="margin-top:8px;background:#1a1d26;color:#00f2ff;display:none"
+        id="compactToggle">
+        🗂 Modo Compacto
+    </button>
+
+    <div id="hashResult" class="result-box" style="margin-top:15px"></div>
+
+    <button class="action" onclick="copyHashtags()" 
+        style="margin-top:10px;display:none"
+        id="copyBtn">
+        📋 Copiar Hashtags
+    </button>
+
+    <button class="action" onclick="saveHashtagSet()" 
+        style="margin-top:8px;background:#1a1d26;color:#00f2ff;display:none"
+        id="saveBtn">
+        💾 Guardar Set
+    </button>
+
+    <div id="googleTrendsContainer" style="margin-top:15px;"></div>
+
+</div>
+
+<script>
+
+/* ======================================================
+   CM INTELLIGENCE PANEL v3 – LOGIC EVOLUTION
+   ====================================================== */
+
+/* =============================
+   GLOBAL STATE
+============================= */
+
+const CM = {
+    project: JSON.parse(localStorage.getItem("cm_project")) || {
+        cliente: "",
+        objetivo: "",
+        tono: "",
+        industria: ""
+    },
+    memory: JSON.parse(localStorage.getItem("cm_memory")) || [],
+    save() {
+        localStorage.setItem("cm_project", JSON.stringify(this.project));
+        localStorage.setItem("cm_memory", JSON.stringify(this.memory));
+    }
+};
+
+/* =============================
+   NAVIGATION
+============================= */
+
+function openCard(id, btn){
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(btn) btn.classList.add('active');
+}
+
+/* =============================
+   PROJECT CONTEXT
+============================= */
+
+function updateProjectContext(cliente, objetivo, tono, industria){
+    CM.project = { cliente, objetivo, tono, industria };
+    CM.save();
+}
+
+function contextualTone(text){
+    if(!CM.project.tono) return text;
+
+    if(CM.project.tono === "premium"){
+        return text.replace(/\./g, ". Elegancia y precisión en cada detalle.");
+    }
+    if(CM.project.tono === "juvenil"){
+        return text.replace(/\./g, ". 🔥 Dale que va.");
+    }
+    return text;
+}
+
+/* =========================================================
+   COPY ENGINE FIXED
+   ========================================================= */
+
+const OPENROUTER_API_KEY = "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";
+
+async function callOpenRouter(prompt){
+
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: "meta-llama/llama-3-8b-instruct",
+            messages: [
+                {
+                    role: "system",
+                    content: `
+Sos un copywriter estratégico senior.
+
+REGLAS OBLIGATORIAS:
+- NO uses hashtags.
+- NO expliques nada.
+- NO introduzcas el resultado.
+- NO uses clichés.
+- NO agregues títulos como "Variante 1".
+
+Respondé EXACTAMENTE así:
+
+===VARIANTE_1===
+texto
+
+===VARIANTE_2===
+texto
+
+===VARIANTE_3===
+texto
+`
+                },
+                { role: "user", content: prompt }
+            ],
+            temperature: 0.9,
+            max_tokens: 900
+        })
+    });
+
+    const data = await response.json();
+
+    if(!data.choices){
+        throw new Error("Error en API");
+    }
+
+    return data.choices[0].message.content;
+}
+
+async function generateStrategicCopy(){
+
+    const tema = document.getElementById("copyTema").value.trim();
+    const goal = document.getElementById("copyGoal").value;
+    const platform = document.getElementById("copyPlatform").value;
+    const tone = document.getElementById("copyTone").value;
+    const avatar = document.getElementById("copyAvatar").value;
+
+    if(!tema){
+        alert("Describí mejor el tema.");
+        return;
+    }
+
+    const overlay = document.getElementById("processingOverlay");
+    overlay.classList.add("active");
+
+    const contentType = detectContentType(tema);
+
+    const prompt = `
+Generá 3 copys completamente diferentes.
+
+Tema: ${tema}
+Objetivo: ${goal}
+Plataforma: ${platform}
+Tono: ${tone}
+Perfil del público: ${avatar}
+Tipo de contenido: ${contentType}
+
+Reglas:
+- No usar hashtags.
+- No clichés.
+- No explicar el resultado.
+- No comercializar si es cultural.
+`;
+
+    try{
+
+        const result = await callOpenRouter(prompt);
+
+        const matches = result.match(/===VARIANTE_[1-3]===([\s\S]*?)(?===VARIANTE_|$)/g);
+
+        let variants = [];
+
+        if(matches){
+            variants = matches.map(v =>
+                v.replace(/===VARIANTE_[1-3]===/, "").trim()
+            );
+        }else{
+            variants = [result.trim()];
+        }
+
+        // 👇 ACÁ SE CREA ranked
+        const ranked = rankCopies(variants);
+
+        if(ranked.length === 0){
+            document.getElementById("variantA").innerText = "No se pudo generar correctamente el copy.";
+            document.getElementById("variantB").innerText = "";
+            overlay.classList.remove("active");
+            return;
+        }
+
+        // 👇 ACÁ RECIÉN SE USA ranked
+        document.getElementById("variantA").innerText = ranked[0].text;
+        document.getElementById("variantB").innerText = ranked[1]?.text || "";
+
+        document.getElementById("copyMetrics").style.display = "block";
+        analyzeCopyMetrics(ranked[0].text);
+
+    }catch(e){
+        console.error("ERROR COMPLETO:", e);
+        alert("Error generando copy.");
+    }
+
+    overlay.classList.remove("active");
+
+}
+
+function showLoadingAnimation(){
+
+    const overlay = document.getElementById("processingOverlay");
+    overlay.classList.add("active");
+
+    setTimeout(()=>{
+        overlay.classList.remove("active");
+    },1500);
+
+}
+
+function detectContentType(text){
+
+    const lower = text.toLowerCase();
+
+    if(lower.includes("día") || lower.includes("8m") || lower.includes("mundial"))
+        return "conmemorativo";
+
+    if(lower.includes("lanzamiento") || lower.includes("nuevo"))
+        return "lanzamiento";
+
+    if(lower.includes("curso") || lower.includes("cómo"))
+        return "educativo";
+
+    if(lower.includes("marca"))
+        return "institucional";
+
+    return "general";
+}
+
+function selectBestCopy(variants){
+
+    return variants
+        .map(v => ({
+            text:v,
+            score:scoreCopy(v)
+        }))
+        .sort((a,b)=>b.score-a.score)[0].text;
+
+}
+
+function scoreCopy(text){
+
+    let score = 0;
+
+    if(text.length > 300) score += 10;
+    if(text.includes("?")) score += 10;
+    if(text.match(/(pero|sin embargo|aunque)/)) score += 10;
+    if(text.length < 900) score += 10;
+
+    return score;
+}
+
+
+
+
+function analyzeCopyMetrics(text){
+
+    let tension = 40;
+    let emotion = 30;
+    let persuasion = 50;
+
+    if(text.includes("?")) emotion += 15;
+    if(text.includes("ahora") || text.includes("hoy")) tension += 10;
+    if(text.includes("transforma") || text.includes("cambia")) persuasion += 15;
+    if(text.length > 500) persuasion += 10;
+
+    tension = Math.min(tension,100);
+    emotion = Math.min(emotion,100);
+    persuasion = Math.min(persuasion,100);
+
+    document.getElementById("persuasionBar").style.width = persuasion+"%";
+    document.getElementById("emotionBar").style.width = emotion+"%";
+    document.getElementById("tensionBar").style.width = tension+"%";
+
+    document.getElementById("persuasionScore").innerText = persuasion+"/100";
+    document.getElementById("emotionScore").innerText = emotion+"/100";
+    document.getElementById("tensionScore").innerText = tension+"/100";
+}
+
+function rankCopies(variants){
+
+    return variants
+        .filter(v => v && v.trim().length > 10)
+        .map(v => ({
+            text: v.trim(),
+            score: scoreCopy(v)
+        }))
+        .sort((a,b) => b.score - a.score);
+
+}
+
+
+
+
+/* =============================
+   HASHTAG STRATEGY 3-3-3 REAL
+============================= */
+
+function generateHashtags(){
+
+    const tema = document.getElementById('hashTema').value;
+    const compare = document.getElementById('hashTemaCompare').value;
+    const plataforma = document.getElementById('hashPlatform').value;
+
+    if(!tema){
+        alert("Ingresá un tema.");
+        return;
+    }
+
+    const resultBox = document.getElementById("hashResult");
+    const copyBtn = document.getElementById("copyBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const compactToggle = document.getElementById("compactToggle");
+
+    resultBox.innerHTML = "";
+    copyBtn.style.display = "none";
+    saveBtn.style.display = "none";
+    compactToggle.style.display = "none";
+
+    function getPlatformWeight(p){
+        if(p==="tiktok") return 1.2;
+        if(p==="instagram") return 1;
+        if(p==="facebook") return 0.85;
+    }
+
+    function simulateMomentum(){
+        return Math.floor(Math.random()*40)+60;
+    }
+
+    function simulateCompetition(){
+        return Math.floor(Math.random()*5)+1;
+    }
+
+    function getBadge(comp){
+        if(comp >=4) return {text:"Alta", class:"badge-high"};
+        if(comp >=2) return {text:"Media", class:"badge-mid"};
+        return {text:"Baja", class:"badge-low"};
+    }
+
+    function buildSet(keyword){
+
+        const weight = getPlatformWeight(plataforma);
+        let tags = [];
+
+        const base = [
+            keyword,
+            keyword+"tips",
+            keyword+"argentina",
+            keyword+"digital",
+            keyword+"marketing",
+            keyword+"growth",
+            keyword+"negocios",
+            keyword+"estrategia",
+            keyword+"viral"
+        ];
+
+        base.forEach(tag=>{
+            const momentum = simulateMomentum();
+            const comp = simulateCompetition();
+            const score = (momentum*weight)/comp;
+            const rankingProb = Math.min(Math.round(score/1.5),100);
+
+            tags.push({
+                tag:"#"+tag,
+                comp,
+                score,
+                rankingProb
+            });
+        });
+
+        tags.sort((a,b)=>b.score-a.score);
+        return tags.slice(0,5);
+    }
+
+    const set1 = buildSet(tema);
+    const set2 = compare ? buildSet(compare) : null;
+
+    function renderSet(title,set){
+
+        const globalScore = Math.round(
+            set.reduce((acc,t)=>acc+t.score,0)/set.length
+        );
+
+        let opportunity = "";
+        if(globalScore > 70) opportunity = "🔥 Alta oportunidad";
+        else if(globalScore > 40) opportunity = "⚖️ Oportunidad media";
+        else opportunity = "⚠️ Competencia fuerte";
+
+        let html = `
+        <div class="compare-column">
+            <h3>${title}</h3>
+
+            <div class="radial-wrap">
+                <div class="radial" style="--value:${globalScore}"></div>
+                <span>${globalScore}</span>
+            </div>
+
+            <div class="recommendation">${opportunity}</div>
+        `;
+
+        // 🧠 Mezcla automática 2 baja + 2 media + 1 alta
+        let bajas = set.filter(t=>t.comp<=1).slice(0,2);
+        let medias = set.filter(t=>t.comp===2 || t.comp===3).slice(0,2);
+        let altas = set.filter(t=>t.comp>=4).slice(0,1);
+
+        const mix = [...bajas,...medias,...altas];
+
+        mix.forEach((t,index)=>{
+            const badge = getBadge(t.comp);
+            html += `
+            <div class="hashtag-row">
+                <strong>${t.tag}</strong>
+                <span class="badge ${badge.class}">${badge.text}</span>
+                <div class="score-bar">
+                    <div class="score-fill delayed-fill"
+                        data-width="${t.rankingProb}"
+                        data-delay="${index*150}">
+                    </div>
+                </div>
+            </div>`;
+        });
+
+        html += `</div>`;
+
+        return html;
+    }
+
+    resultBox.innerHTML = `
+        <div class="compare-wrapper">
+            ${renderSet("Tema Principal",set1)}
+            ${set2 ? renderSet("Comparación",set2) : ""}
+        </div>
+    `;
+
+    resultBox.dataset.clean = set1.map(t=>t.tag).join(" ");
+
+    document.querySelectorAll(".delayed-fill").forEach(el=>{
+        const width = el.dataset.width;
+        const delay = el.dataset.delay;
+        setTimeout(()=>{ el.style.width = width+"%"; },delay);
+    });
+
+    copyBtn.style.display = "block";
+    saveBtn.style.display = "block";
+    compactToggle.style.display = "block";
+}
+
+function toggleCompact(){
+    document.getElementById("hashResult").classList.toggle("compact-mode");
+}
+
+function saveHashtagSet(){
+    const clean = document.getElementById("hashResult").dataset.clean;
+    if(!clean){
+        alert("Generá primero un set.");
+        return;
+    }
+
+    let saved = JSON.parse(localStorage.getItem("saved_sets")) || [];
+    saved.push({
+        date:new Date().toLocaleString(),
+        data:clean
+    });
+
+    localStorage.setItem("saved_sets",JSON.stringify(saved));
+    alert("Set guardado correctamente.");
+}
+
+function sanitizeHashtagInput(input){
+    input.value = input.value.replace(/\s+/g, "").toLowerCase();
+}
+
+function copyHashtags(){
+    const texto = document.getElementById("hashResult").dataset.clean || "";
+    if(!texto){
+        alert("Generá hashtags primero.");
+        return;
+    }
+    navigator.clipboard.writeText(texto);
+}
+
+/* =============================
+   SCRIPT ENGINE
+============================= */
+
+async function generateScript(){
+
+    const nicho = document.getElementById('scriptNicho').value.trim();
+    const objetivo = document.getElementById('scriptObjetivo').value;
+
+    if(!nicho){
+        alert("Describí el nicho.");
+        return;
+    }
+
+    const overlay = document.getElementById("processingOverlay");
+    overlay.classList.add("active");
+
+    const prompt = `
+Generá un guion optimizado para Reels o TikTok.
+
+Nicho: ${nicho}
+Objetivo: ${objetivo}
+
+Debe incluir:
+- Hook ultra fuerte 0-3s
+- Desarrollo con tensión narrativa
+- Punto de inflexión
+- CTA estratégico
+- Optimizado para retención
+
+No expliques nada.
+No introduzcas el resultado.
+Formato:
+
+===GUION===
+texto
+`;
+
+    try{
+
+        const result = await callOpenRouter(prompt);
+
+        const script = result.split("===GUION===")[1]?.trim() || result;
+
+        overlay.classList.remove("active");
+
+        document.getElementById('scriptResult').innerText = script;
+        document.getElementById('scriptResult').classList.add("fade-in-result");
+
+    }catch(e){
+        overlay.classList.remove("active");
+        alert("Error generando guion.");
+        console.error(e);
+    }
+}
+
+
+
+/* =============================
+   ENGAGEMENT INTELIGENTE
+============================= */
+
+function calcEngagement(){
+    const i = parseFloat(document.getElementById('metInter').value);
+    const a = parseFloat(document.getElementById('metAlcance').value);
+
+    if(!i || !a) return;
+
+    const rate = ((i / a) * 100).toFixed(2);
+
+    let analisis = "";
+
+    if(rate >= 8) analisis = "🔥 Excelente performance orgánica.";
+    else if(rate >= 4) analisis = "👍 Buen nivel, optimizable.";
+    else analisis = "⚠️ Bajo engagement. Revisar formato o hook.";
+
+    document.getElementById('metResult').innerText =
+        `Engagement Rate: ${rate}%\nDiagnóstico: ${analisis}`;
+}
+
+/* =============================
+   PLANNING ENGINE REAL
+============================= */
+
+function generatePlan(){
+    const f = document.getElementById('planFreq').value;
+
+    let estrategia = "";
+
+    if(f == 3){
+        estrategia =
+        "LUN: Educativo profundo\n" +
+        "MIÉ: Caso real o prueba social\n" +
+        "VIE: Venta directa o CTA fuerte";
+    } else {
+        estrategia =
+        "LUN: Hook disruptivo\n" +
+        "MAR: Carrusel educativo\n" +
+        "MIÉ: Storytelling\n" +
+        "JUE: Autoridad\n" +
+        "VIE: Conversión";
+    }
+
+    document.getElementById('planResult').innerText =
+        `Calendario estratégico:\n\n${estrategia}`;
+}
+
+/* =============================
+   PALETTE LOGIC (HARMONY)
+============================= */
+
+function generatePalette(){
+    const base = document.getElementById('paletaBase').value;
+    const grid = document.getElementById('paletteVisual');
+    grid.innerHTML = "";
+
+    function lighten(hex, percent){
+        let num = parseInt(hex.slice(1),16);
+        let r = (num >> 16) + percent;
+        let g = (num >> 8 & 0x00FF) + percent;
+        let b = (num & 0x0000FF) + percent;
+        return `rgb(${r},${g},${b})`;
+    }
+
+    const colors = [
+        base,
+        lighten(base,20),
+        lighten(base,-20),
+        "#ffffff",
+        "#111111"
+    ];
+
+    colors.forEach(c => {
+        grid.innerHTML +=
+        `<div style="background:${c};height:80px;border-radius:8px;
+        display:flex;align-items:center;justify-content:center;font-size:10px">
+        ${c}
+        </div>`;
+    });
+}
+
+/* =============================
+   ASISTENTE CONTEXTUAL
+============================= */
+
+function chatSend(){
+    const input = document.getElementById('chatInput').value;
+    const w = document.getElementById('chatWindow');
+
+    w.innerHTML += `<div class="msg user">${input}</div>`;
+
+    let respuesta = "";
+
+    if(input.includes("seguidores")){
+        respuesta =
+        "Los seguidores no son el objetivo. El objetivo es conversión alineada a " +
+        (CM.project.objetivo || "tu meta principal") + ".";
+    }
+    else if(input.includes("viral")){
+        respuesta =
+        "Para viralizar necesitás: Hook fuerte + retención + claridad de mensaje.";
+    }
+    else{
+        respuesta =
+        "Revisá si tu contenido está alineado con el objetivo estratégico del proyecto.";
+    }
+
+    setTimeout(()=>{
+        w.innerHTML += `<div class="msg bot">${respuesta}</div>`;
+        w.scrollTop = w.scrollHeight;
+    },400);
+
+    document.getElementById('chatInput').value = "";
+}
+
+/* =============================
+   IMAGE ENGINE
+============================= */
+
+function searchImages(){
+    const query = document.getElementById('imgQuery').value || "marketing";
+    const grid = document.getElementById('imgResult');
+    grid.innerHTML = "";
+
+    for(let i=1;i<=6;i++){
+        const url = `https://picsum.photos/seed/${query+i}/600/400`;
+        grid.innerHTML += `<img src="${url}" class="img-item">`;
+    }
+}
+
+</script>
+
+<div class="processing-overlay" id="processingOverlay">
+    <div class="processing-box">
+        <div class="processing-title">Analizando Estrategia...</div>
+        <div class="spinner"></div>
+        <div class="processing-step" id="step1">Analizando nicho...</div>
+        <div class="processing-step" id="step2">Calculando tensión narrativa...</div>
+        <div class="processing-step" id="step3">Simulando algoritmo de retención...</div>
+        <div class="processing-step" id="step4">Generando estructura final...</div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+/* ==========================================================================
+   CM INTELLIGENCE PANEL - PREMIUM AI THEME (style.css)
+   ========================================================================== */
+
+/* 1. RESET & REGLAS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: #0d0e12;
+    color: #e2e8f0;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 2. LATERAL / SIDEBAR (Estilo ChatGPT/Claude) */
+.sidebar {
+    width: 260px;
+    background-color: #14161e;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 20px;
+}
+
+.menu-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.5px;
+    margin: 16px 0 8px 8px;
+}
+
+.menu-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+}
+
+.menu-btn.active {
+    background: rgba(0, 242, 255, 0.08);
+    color: #00f2ff;
+    font-weight: 600;
+}
+
+/* Accesos Directos */
+.shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.short-link {
+    font-size: 13px;
+    color: #64748b;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: color 0.2s;
+}
+
+.short-link:hover {
+    color: #00f2ff;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* 3. CONTENEDOR PRINCIPAL */
+.main {
+    margin-left: 260px;
+    flex-grow: 1;
+    padding: 40px;
+    max-width: 1200px;
+    width: calc(100% - 260px);
+}
+
+/* 4. TARJETAS / SECCIONES DE LA APP */
+.card {
+    display: none;
+    background: #181a24;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.card.active {
+    display: block;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+}
+
+/* 5. FORMULARIOS E INPUTS */
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    width: 100%;
+    background: #0f111a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #f1f5f9;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #00f2ff;
+    box-shadow: 0 0 0 2px rgba(0, 242, 255, 0.15);
+}
+
+/* Row wrapper para inputs alineados */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* 6. BOTONES */
+.action, .generate-btn {
+    background: #00f2ff;
+    color: #090d16;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action:hover, .generate-btn:hover {
+    background: #33f5ff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 242, 255, 0.2);
+}
+
+.copy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.copy-title {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.copy-subtitle {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* 7. MÉTRICAS DE IA & CUADROS DE RESULTADO */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background: #0f111a;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.metric-title {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.metric-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.metric-fill {
+    height: 100%;
+    width: 0%;
+    background: #00f2ff;
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.metric-fill.emotion { background: #ff007a; }
+.metric-fill.tension { background: #ffaa00; }
+
+.metric-score {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: right;
+}
+
+/* Bloques de Respuesta / Variantes */
+.variant-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.result-box {
+    background: #0f111a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    min-height: 100px;
+    white-space: pre-line;
+}
+
+/* 8. ESTRATEGIA DE HASHTAGS */
+.hashtag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.badge-high { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.badge-mid { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+.badge-low { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+
+/* 9. BANCO DE IMÁGENES (Grilla Moderna) */
+.img-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.img-item {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.img-item:hover {
+    transform: scale(1.02);
+}
+
+/* 10. OVERLAY DE CARGA (Efecto Procesamiento) */
+.processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.processing-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.processing-box {
+    background: #181a24;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.processing-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 242, 255, 0.1);
+    border-top-color: #00f2ff;
+    border-radius: 50%;
+    margin: 0 auto 24px auto;
+    animation: spin 1s linear infinite;
+}
+
+.processing-step {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+/* ANIMACIONES */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modo compacto opcional para los hashtags */
+.compact-mode .hashtag-row {
+    padding: 4px 0;
+    font-size: 12px;
+}
